@@ -1,0 +1,6 @@
+node_modules/
+*.vsix
+site/
+.venv/
+.cache/
+__pycache__/

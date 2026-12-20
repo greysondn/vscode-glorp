@@ -1,0 +1,13 @@
+.github/**
+.gitignore
+.gitattributes
+CLAUDE.md
+docs/**
+mkdocs.yaml
+requirements-docs.txt
+test/**
+tools/**
+site/**
+.venv/**
+.cache/**
+*.vsix

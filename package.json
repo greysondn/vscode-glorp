@@ -1,0 +1,94 @@
+{
+    "name": "vscode-glorp",
+    "displayName": "Glorp",
+    "description": "Coloring and error marks for Glorp files.",
+    "version": "0.0.1",
+    "publisher": "greysondn",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/greysondn/vscode-glorp.git"
+    },
+    "engines": {
+        "vscode": "^1.91.0"
+    },
+    "categories": [
+        "Programming Languages",
+        "Linters"
+    ],
+    "main": "./src/extension.js",
+    "contributes": {
+        "languages": [
+            {
+                "id": "glorp",
+                "aliases": [
+                    "Glorp",
+                    "glorp"
+                ],
+                "extensions": [
+                    ".glorp"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "glorp",
+                "scopeName": "source.glorp",
+                "path": "./syntaxes/glorp.tmLanguage.json"
+            }
+        ],
+        "configurationDefaults": {
+            "[glorp]": {
+                "editor.insertSpaces": true,
+                "editor.tabSize": 4
+            }
+        },
+        "configuration": {
+            "title": "Glorp",
+            "properties": {
+                "glorp.languageServer.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "scope": "window",
+                    "description": "Start the Glorp language server, which marks mistakes."
+                },
+                "glorp.languageServer.command": {
+                    "type": "string",
+                    "default": "glorp-language-server",
+                    "scope": "machine-overridable",
+                    "description": "The glorp-language-server command, or the full path to it."
+                }
+            }
+        },
+        "commands": [
+            {
+                "command": "glorp.restartLanguageServer",
+                "title": "Restart Language Server",
+                "category": "Glorp"
+            }
+        ]
+    },
+    "capabilities": {
+        "untrustedWorkspaces": {
+            "supported": "limited",
+            "description": "A workspace you do not trust cannot say which command is run as the language server.",
+            "restrictedConfigurations": [
+                "glorp.languageServer.command"
+            ]
+        },
+        "virtualWorkspaces": {
+            "supported": "limited",
+            "description": "Coloring works. The language server needs files on disk."
+        }
+    },
+    "scripts": {
+        "package": "vsce package"
+    },
+    "dependencies": {
+        "vscode-languageclient": "^12.0.0"
+    },
+    "devDependencies": {
+        "@vscode/vsce": "^4.1.1"
+    }
+}

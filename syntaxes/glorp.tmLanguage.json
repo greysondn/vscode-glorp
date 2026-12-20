@@ -1,0 +1,179 @@
+{
+    "name": "Glorp",
+    "scopeName": "source.glorp",
+    "patterns": [
+        {
+            "name": "comment.line.number-sign.glorp",
+            "match": "#.*$"
+        },
+        {
+            "name": "comment.block.documentation.glorp",
+            "begin": "\"\"\"",
+            "end": "\"\"\""
+        },
+        {
+            "name": "string.quoted.double.glorp",
+            "match": "\"[^\"\\\\]*\""
+        },
+        {
+            "name": "constant.numeric.float.glorp",
+            "match": "(?<!\\w)(?:0|[1-9](?:_?[0-9])*)\\.[0-9](?:_?[0-9])*(?![\\w.])"
+        },
+        {
+            "name": "constant.numeric.hex.glorp",
+            "match": "(?<!\\w)0[xX](?:_?[0-9a-fA-F])+(?!\\w)"
+        },
+        {
+            "name": "constant.numeric.binary.glorp",
+            "match": "(?<!\\w)0[bB](?:_?[01])+(?!\\w)"
+        },
+        {
+            "name": "constant.numeric.octal.glorp",
+            "match": "(?<!\\w)0[oO](?:_?[0-7])+(?!\\w)"
+        },
+        {
+            "name": "constant.numeric.decimal.glorp",
+            "match": "(?<!\\w)(?:0(?:_?0)*|[1-9](?:_?[0-9])*)(?!\\w)"
+        },
+        {
+            "name": "invalid.illegal.number.glorp",
+            "match": "(?<!\\w)[0-9]\\w*"
+        },
+        {
+            "match": "\\b(def)\\s+([^\\W\\d]\\w*)",
+            "captures": {
+                "1": {
+                    "name": "storage.type.function.glorp"
+                },
+                "2": {
+                    "name": "entity.name.function.glorp"
+                }
+            }
+        },
+        {
+            "match": "\\b(class)\\s+([^\\W\\d]\\w*)",
+            "captures": {
+                "1": {
+                    "name": "storage.type.class.glorp"
+                },
+                "2": {
+                    "name": "entity.name.type.class.glorp"
+                }
+            }
+        },
+        {
+            "match": "\\b(label|goto)\\s+([^\\W\\d]\\w*)",
+            "captures": {
+                "1": {
+                    "name": "keyword.control.glorp"
+                },
+                "2": {
+                    "name": "entity.name.label.glorp"
+                }
+            }
+        },
+        {
+            "match": "(@)([^\\W\\d]\\w*)",
+            "captures": {
+                "1": {
+                    "name": "punctuation.definition.decorator.glorp"
+                },
+                "2": {
+                    "name": "entity.name.function.decorator.glorp"
+                }
+            }
+        },
+        {
+            "match": "(?<![\\w.])(asm)(\\.)([^\\W\\d]\\w*)",
+            "captures": {
+                "1": {
+                    "name": "support.variable.glorp"
+                },
+                "2": {
+                    "name": "punctuation.accessor.glorp"
+                },
+                "3": {
+                    "name": "support.function.instruction.glorp"
+                }
+            }
+        },
+        {
+            "match": "(?<![\\w.])(reg|flags)(\\.)([^\\W\\d]\\w*)",
+            "captures": {
+                "1": {
+                    "name": "support.variable.glorp"
+                },
+                "2": {
+                    "name": "punctuation.accessor.glorp"
+                },
+                "3": {
+                    "name": "variable.other.register.glorp"
+                }
+            }
+        },
+        {
+            "name": "keyword.operator.logical.word.glorp",
+            "match": "\\b(?:and|not|or)\\b"
+        },
+        {
+            "name": "constant.language.boolean.glorp",
+            "match": "\\b(?:False|True)\\b"
+        },
+        {
+            "name": "keyword.control.import.glorp",
+            "match": "\\b(?:as|from|import)\\b"
+        },
+        {
+            "name": "storage.type.glorp",
+            "match": "\\b(?:class|def)\\b"
+        },
+        {
+            "name": "keyword.control.glorp",
+            "match": "\\b(?:case|do|elif|else|for|goto|if|label|match|pass|return|while)\\b"
+        },
+        {
+            "name": "invalid.illegal.reserved.glorp",
+            "match": "\\b(?:None|assert|async|await|break|continue|del|except|finally|global|in|is|lambda|nonlocal|raise|struct|try|with|yield)\\b"
+        },
+        {
+            "name": "support.type.glorp",
+            "match": "\\b(?:Annotated|Array|Bool|Char|Float32|Float64|Function|Int16|Int32|Int8|Pad|Pointer|Str|UInt16|UInt32|UInt8)\\b"
+        },
+        {
+            "name": "support.type.glorp",
+            "match": "\\bU?Fixed[0-9]+F[0-9]+\\b"
+        },
+        {
+            "name": "variable.language.self.glorp",
+            "match": "\\bself\\b"
+        },
+        {
+            "name": "constant.other.glorp",
+            "match": "\\b[A-Z][A-Z0-9_]+\\b"
+        },
+        {
+            "name": "entity.name.type.glorp",
+            "match": "\\b[A-Z]\\w*"
+        },
+        {
+            "name": "entity.name.function.call.glorp",
+            "match": "\\b[^\\W\\d]\\w*(?=[^\\S\\n]*\\()"
+        },
+        {
+            "name": "variable.other.glorp",
+            "match": "\\b[^\\W\\d]\\w*"
+        },
+        {
+            "name": "invalid.illegal.operator.glorp",
+            "match": "\\*\\*=?|//=?|<<=|>>=|[-+&|^*/:]="
+        },
+        {
+            "name": "keyword.operator.glorp",
+            "match": "->|==|!=|<=|>=|<<|>>|[-+*/%<>=&|^~]"
+        },
+        {
+            "name": "punctuation.glorp",
+            "match": "[()\\[\\]:,;.]"
+        }
+    ]
+}
