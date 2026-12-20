@@ -1,0 +1,54 @@
+site_name: vscode-glorp
+site_url: https://greysondn.github.io/vscode-glorp/
+copyright: Glorp for VS Code and VSCodium.
+
+theme:
+    name: lab-lattice
+    tabs: true
+
+plugins:
+    - search
+    - selfhost
+    - woff2
+    - selfhost-check
+    - social-cards
+    - header-menu:
+        items:
+            - Overview: index.md
+            - How: how/index.md
+            - Reference: reference/index.md
+            - Why: why/index.md
+            - Colophon: colophon.md
+            - Extras:
+                - Source: https://github.com/greysondn/vscode-glorp
+    - provenance
+    - slashpages:
+        pages:
+            - colophon
+
+extra:
+    version:
+        provider: mike
+
+nav:
+    - Overview: index.md
+    - How:
+        - how/index.md
+        - Install: how/install.md
+        - Change the extension: how/change.md
+        - Build and publish these docs: how/docs.md
+    - Reference: reference/index.md
+    - Why:
+        - why/index.md
+        - A grammar and a server: why/two-halves.md
+
+markdown_extensions:
+    - admonition
+    - attr_list
+    - tables
+    - pymdownx.details
+    - pymdownx.highlight:
+        anchor_linenums: true
+        pygments_lang_class: true
+    - pymdownx.inlinehilite
+    - pymdownx.superfences

@@ -1,0 +1,7 @@
+# What the documentation site is built with. The workflow and a local build
+# both install from here. The last line is the lexer that colors Glorp on the
+# pages.
+git+https://github.com/greysondn/mkdocs-lab-lattice.git
+mike
+pymdown-extensions
+git+https://github.com/greysondn/pygments-glorp.git
